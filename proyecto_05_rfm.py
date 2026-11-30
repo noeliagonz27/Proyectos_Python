@@ -22,23 +22,22 @@ clientes_rfm = [
 
 # 1. Función para clasificar clientes según RFM
 def clasificar_clientes_rfm(clientes):
-
     # Obtener los datos del cliente
     frecuencia = clientes["frecuencia_compras"]
     dias = clientes["dias_ultima_compra"]
     gasto_total = clientes["gasto_total"]
-
-    if clientes["dias_ultima_compra"] >= 180:
+    if dias >= 180:
         segmento = "Inactivo"
-    elif frecuencia >= 10 and dias <= 1800 and dias <= 30:
+    elif frecuencia >= 10 and  gasto_total >= 1800 and dias <= 30:
         segmento = "VIP"
-    elif frecuencia <=2 and dias <=30:
+    elif frecuencia <= 2 and dias <= 30:
         segmento = "Nuevo"
-    elif frecuencia >=8 and dias <=100:
+    elif frecuencia >= 8 and dias <= 100:
         segmento = "Leal"
     else: 
-        segmento = "En riesgo" 
-        return segmento
+        segmento = "En riesgo"
+    
+    return segmento
 
 #2. Clasificar clientes y mostrar resultados
 print("\nSegmentación de Clientes RFM:\n")
